@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saikat Mandal | Lead & Senior Unity Game Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono & Rajdhani -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Game & Platform Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle scrollbar and tactical grid background */
+        body {
+            background-color: #090d16;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        .glass-card:hover {
+            border-color: rgba(34, 211, 238, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.2);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0891b2;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Logo -->
+                <a href="#about" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg overflow-hidden bg-slate-900 border border-cyan-500/40 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform shrink-0">
+                        <img
+                            src="https://saikatmadhab.github.io/Portfolio/Profile.jpg"
+                            alt="Saikat Mandal"
+                            onerror="this.onerror=null; this.src='https://placehold.co/128x128/0f172a/22d3ee?text=SM';"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl tracking-wide text-white block leading-none">SAIKAT MANDAL</span>
+                        <span class="text-[11px] font-mono text-cyan-400 tracking-wider uppercase">Unity Game Developer</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">About</a>
+                    <a href="#experience" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">Experience</a>
+                    <a href="#featured" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">Featured Projects</a>
+                    <a href="#catalog" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">Shipped & Other Titles</a>
+                    <a href="#skills" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50 transition-colors">Tech Stack</a>
+                    <a href="#contact" class="ml-3 px-4 py-2 rounded-lg text-sm font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 transition-all">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#about" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">About</a>
+            <a href="#experience" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Experience</a>
+            <a href="#featured" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Featured Projects</a>
+            <a href="#catalog" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Shipped & Other Titles</a>
+            <a href="#skills" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Tech Stack</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-cyan-400 hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero / About Section -->
+    <section id="about" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-grid-pattern overflow-hidden">
+        <!-- Ambient Glow Orbs -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Bio & Pitch -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-cyan-400 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>AVAILABLE FOR GAME DEV & CONSOLE PORTING</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white">
+                            Saikat Mandal
+                        </h1>
+                        <h2 class="text-xl sm:text-2xl lg:text-3xl font-display font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-300">
+                            Lead & Senior Unity Game Developer • Mobile, VR, PC & Console Systems
+                        </h2>
+                        <p class="text-xs sm:text-sm font-mono text-cyan-300/90">
+                            SDE III | Lead Unity Game Developer • 11+ Years Experience • Kolkata, West Bengal
+                        </p>
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Software Development Engineer (<strong class="text-white font-semibold">SDE III</strong>) and <strong class="text-white font-semibold">Lead Unity Game Developer</strong> with <strong class="text-cyan-300">11+ years of experience</strong> in game development, software architecture, and technical leadership across <span class="text-emerald-300">Unity, C#, PixiJS, JavaScript (ES5)</span>, multiplayer systems, dedicated servers, VR, and cross-platform console development.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#featured" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/25 hover:brightness-110 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>Explore Featured Projects</span>
+                        </a>
+                        <a href="https://saikatmadhab.github.io/Portfolio/Saikat_Mandal_Resume_Final.pdf" download="Saikat_Mandal_Resume_Final.pdf" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <span>Download Resume</span>
+                        </a>
+                        <a href="#experience" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-cyan-500/50 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-briefcase text-emerald-400"></i>
+                            <span>Work & Education</span>
+                        </a>
+                        <a href="#catalog" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-cyan-500/50 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-cyan-400"></i>
+                            <span>View All 35+ Titles</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Stat Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
+                        <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                            <div class="text-2xl sm:text-3xl font-display font-bold text-cyan-400">11+ Yrs</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Game Dev & Architecture</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                            <div class="text-2xl sm:text-3xl font-display font-bold text-emerald-400">SDE III / Lead</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Unity, C#, PixiJS & VR</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                            <div class="text-2xl sm:text-3xl font-display font-bold text-amber-400">MCA • BCA</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Vidyasagar Univ. & WBUT</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Engine Telemetry / Developer Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-2xl p-6 shadow-2xl relative overflow-hidden animate-float">
+                        <!-- Developer Portrait Image -->
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 mb-5 border-b border-slate-800">
+                            <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden bg-slate-950 border border-cyan-500/30 shrink-0 shadow-lg shadow-cyan-500/10">
+                                <img
+                                    src="https://saikatmadhab.github.io/Portfolio/Profile.jpg"
+                                    alt="Saikat Mandal — Lead & Senior Unity Game Developer"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/512x512/0f172a/22d3ee?text=SM';"
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                            <div class="min-w-0 space-y-1">
+                                <div class="text-white font-display font-bold text-2xl leading-tight truncate">Saikat Mandal</div>
+                                <div class="text-xs sm:text-sm font-mono text-emerald-400">Lead & Senior Unity Game Developer</div>
+                                <div class="text-xs font-mono text-cyan-400">Mobile, VR, PC & Console Systems</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 font-mono text-xs sm:text-sm">
+                            <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800/80">
+                                <div class="flex flex-wrap gap-1.5 mt-2">
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs"><i class="fa-brands fa-android mr-1"></i>Android / Mobile</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/30 text-xs"><i class="fa-solid fa-vr-cardboard mr-1"></i>VR / Oculus</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs"><i class="fa-solid fa-desktop mr-1"></i>PC / Slot / Casual</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs"><i class="fa-solid fa-gamepad mr-1"></i>Nintendo Switch</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-300 border border-blue-500/30 text-xs"><i class="fa-brands fa-playstation mr-1"></i>PS4 / PS5</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs"><i class="fa-brands fa-xbox mr-1"></i>Xbox One / Series X|S</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800/80 space-y-2">
+                                <div class="flex justify-between items-center text-slate-300">
+                                    <span>Unity, C#, PixiJS & ES5</span>
+                                    <span class="text-emerald-400 font-bold">EXPERT</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full w-[96%]"></div>
+                                </div>
+
+                                <div class="flex justify-between items-center text-slate-300 pt-1">
+                                    <span>Photon PUN, Node.js, PlayFab & Cloud</span>
+                                    <span class="text-amber-400 font-bold">SHIPPED</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-amber-500 to-orange-400 h-full w-[92%]"></div>
+                                </div>
+
+                                <div class="flex justify-between items-center text-slate-300 pt-1">
+                                    <span>Console Porting & Architecture</span>
+                                    <span class="text-cyan-400 font-bold">PROVEN</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-cyan-500 to-emerald-400 h-full w-[95%]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="featured" class="py-20 bg-slate-900/40 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header & Filter Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Featured Game & VR Projects</h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+                        Commercial console ports, mobile live-ops simulations, standalone VR training, and interactive 3D gameplay prototypes. Click any card to inspect contributions and media links.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div id="featured-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 transition-all">
+                        All Projects (9)
+                    </button>
+                    <button data-filter="mobile" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                        Mobile
+                    </button>
+                    <button data-filter="vr" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                        VR / Simulation
+                    </button>
+                    <button data-filter="personal" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                        Games & Systems
+                    </button>
+                    <button data-filter="console" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                        Console Porting
+                    </button>
+                </div>
+            </div>
+
+            <!-- Featured Projects Grid -->
+            <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Cards injected dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Work History & Educational Qualifications Section -->
+    <section id="experience" class="py-20 bg-slate-950/90 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Work History & Education</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+                    Over a decade of progressive software engineering roles across slot prototyping, lead Unity architecture, console porting, multiplayer networking, and desktop application development.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Work History Column -->
+                <div class="lg:col-span-7 space-y-5">
+                    <h3 class="text-xl font-display font-bold text-white flex items-center gap-2.5 mb-2">
+                        <span class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-sm">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </span>
+                        <span>Work History</span>
+                    </h3>
+
+                    <!-- Role 1 -->
+                    <div class="glass-card rounded-2xl p-5 border-l-4 border-l-cyan-400">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <h4 class="text-lg font-display font-bold text-white">SDE III - Slot Prototype</h4>
+                            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 text-xs font-mono border border-cyan-500/30">March 2025 - Present</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-mono text-emerald-400 mt-0.5 mb-3">Arrise Solutions (India) Pvt. Ltd. | Kolkata</div>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-cyan-400 mt-1"></i><span>Lead slot-prototype game development, including game-flow architecture and core game-logic design.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-cyan-400 mt-1"></i><span>Guide the team in building high-quality, functional, and scalable prototypes.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-cyan-400 mt-1"></i><span>Focus on technical architecture, gameplay systems, and collaboration to translate game concepts into working prototypes.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 2 -->
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <h4 class="text-lg font-display font-bold text-white">Lead Unity Game Developer</h4>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">September 2022 - March 2025</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-mono text-emerald-400 mt-0.5 mb-3">Red Apple Technologies Pvt. Ltd. | Kolkata</div>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-emerald-400 mt-1"></i><span>Architected scalable game systems designed to support future enhancements with minimal changes to core structures.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-emerald-400 mt-1"></i><span>Built maintainable, reusable, and efficient solutions for evolving product requirements.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-emerald-400 mt-1"></i><span>Led development planning, delegated work according to team strengths, tracked progress, and supported timely delivery.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 3 -->
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <h4 class="text-lg font-display font-bold text-white">Senior Unity Game Developer</h4>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">July 2021 - September 2022</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-mono text-amber-400 mt-0.5 mb-3">GodSpeed Games | Pune (Remote)</div>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-amber-400 mt-1"></i><span>Ported games to Nintendo Switch, PlayStation 5, Xbox Series X|S, and Xbox One.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-amber-400 mt-1"></i><span>Adapted game architectures to platform-specific requirements and hardware constraints.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-amber-400 mt-1"></i><span>Improved performance, resource management, compatibility, and gameplay consistency across console platforms.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 4 -->
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <h4 class="text-lg font-display font-bold text-white">Unity Game Developer</h4>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">January 2019 - July 2021</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-mono text-emerald-400 mt-0.5 mb-3">Red Apple Technologies Pvt. Ltd. | Kolkata</div>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-cyan-400 mt-1"></i><span>Implemented game logic and gameplay mechanics for casual, multiplayer, dedicated-server, and VR projects.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-cyan-400 mt-1"></i><span>Developed core gameplay systems and features, integrated multiplayer functionality, and maintained code quality, performance, and reliability.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 5 -->
+                    <div class="glass-card rounded-2xl p-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <h4 class="text-lg font-display font-bold text-white">Junior Unity Game Developer</h4>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">October 2015 - January 2019</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-mono text-cyan-400 mt-0.5 mb-3">Digital Aptech Pvt. Ltd. | Kolkata</div>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-cyan-400 mt-1"></i><span>Developed gameplay logic and features for casual, turn-based multiplayer, Photon-based, and Node.js-based multiplayer games.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-caret-right text-cyan-400 mt-1"></i><span>Integrated multiplayer functionality and collaborated with the team to deliver engaging, reliable game experiences.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 6 & 7 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-card rounded-2xl p-5">
+                            <div class="text-xs font-mono text-cyan-400 mb-1">May 2015 - September 2015</div>
+                            <h4 class="text-base font-display font-bold text-white">Trainee Unity Game Developer</h4>
+                            <div class="text-xs font-mono text-slate-400 mt-0.5 mb-2">Radikal Labs | Kolkata</div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Learned and explored Unity tools while creating reusable game-logic modules and supporting senior developers with shared gameplay functionality.
+                            </p>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-5">
+                            <div class="text-xs font-mono text-emerald-400 mb-1">November 2014 - April 2015</div>
+                            <h4 class="text-base font-display font-bold text-white">Trainee Windows App Developer</h4>
+                            <div class="text-xs font-mono text-slate-400 mt-0.5 mb-2">Webzemini Software Pvt. Ltd. | Kolkata</div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Learned Windows application development, database design, and implementation of complete software solutions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education, Languages & Profile Details Column -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="text-xl font-display font-bold text-white flex items-center gap-2.5 mb-2">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-sm">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </span>
+                        <span>Education & Qualifications</span>
+                    </h3>
+
+                    <div class="glass-card rounded-2xl p-5 space-y-4">
+                        <div class="pb-4 border-b border-slate-800/80">
+                            <h4 class="font-display font-bold text-lg text-white">MCA - Master of Computer Applications</h4>
+                            <div class="text-xs sm:text-sm text-cyan-400 font-mono mt-1">Vidyasagar University • May 2012 - May 2015</div>
+                        </div>
+
+                        <div class="pb-4 border-b border-slate-800/80">
+                            <h4 class="font-display font-bold text-lg text-white">BCA - Bachelor of Computer Applications</h4>
+                            <div class="text-xs sm:text-sm text-emerald-400 font-mono mt-1">W.B.U.T • May 2009 – May 2012</div>
+                        </div>
+
+                        <div class="pb-4 border-b border-slate-800/80">
+                            <h4 class="font-display font-bold text-base text-white">Higher Secondary (H.S.)</h4>
+                            <div class="text-xs text-slate-400 font-mono mt-1">W.B.C.H.S.E • May 2007 - May 2009</div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display font-bold text-base text-white">Madhyamik Examination</h4>
+                            <div class="text-xs text-slate-400 font-mono mt-1">W.B.B.S.E • May 2001 - May 2006</div>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="glass-card rounded-2xl p-5">
+                        <h4 class="text-sm font-mono uppercase tracking-wider text-amber-400 mb-2.5 flex items-center gap-2">
+                            <i class="fa-solid fa-language"></i>
+                            <span>Languages</span>
+                        </h4>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono">
+                            <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Bengali</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Hindi</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">English</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete Catalog / Other Projects Section -->
+    <section id="catalog" class="py-20 border-t border-slate-800/80 bg-grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Shipped & Other Titles (30)</h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+                        A comprehensive catalog spanning multiplayer battle royales, arcade mobile hits, board & casino games, VR construction demos, and Windows desktop utilities.
+                    </p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full lg:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input id="catalog-search" type="text" placeholder="Search 30 games, tech, stores..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors">
+                </div>
+            </div>
+
+            <!-- Catalog Category Tabs -->
+            <div id="catalog-filters" class="flex flex-wrap gap-2 mb-8">
+                <button data-cat="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 transition-all">
+                    All Titles (30)
+                </button>
+                <button data-cat="utility" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    VR / EdTech / Windows Utilities
+                </button>
+                <button data-cat="board" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    Board & Casino
+                </button>
+                <button data-cat="casual" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    Casual & Arcade
+                </button>
+                <button data-cat="multiplayer" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-700 transition-all">
+                    Multiplayer & Action
+                </button>
+            </div>
+
+            <!-- Catalog Grid -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Catalog items rendered by JS -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="catalog-empty" class="hidden text-center py-12 glass-card rounded-2xl">
+                <i class="fa-solid fa-ghost text-4xl text-slate-500 mb-3"></i>
+                <p class="text-slate-300 font-medium">No titles matched your search criteria.</p>
+                <button id="reset-catalog-btn" class="mt-3 px-4 py-2 rounded-lg bg-cyan-500/20 text-cyan-400 text-sm font-medium hover:bg-cyan-500/30">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Skills & Tech Stack Section -->
+    <section id="skills" class="py-20 bg-slate-900/50 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Core Skills & Tech Stack</h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                    Production-tested tools, engines, SDKs, and architectural practices honed across 35+ shipped titles and multi-platform console releases.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Game Engines & Languages -->
+                <div class="glass-card rounded-2xl p-6 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl mb-5">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-white mb-3">Engines & Languages</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-cyan-300 text-xs font-mono border border-slate-700">Unity</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-cyan-300 text-xs font-mono border border-slate-700">C#</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-cyan-300 text-xs font-mono border border-slate-700">PixiJS</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-cyan-300 text-xs font-mono border border-slate-700">JavaScript (ES5)</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">SQL</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Target Platforms -->
+                <div class="glass-card rounded-2xl p-6 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-5">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-white mb-3">Platforms & Genres</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-emerald-300 text-xs font-mono border border-slate-700">Nintendo Switch</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-emerald-300 text-xs font-mono border border-slate-700">PS4 / PS5</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-emerald-300 text-xs font-mono border border-slate-700">Xbox / One / Series X|S</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">VR Games & Simulations</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">Mobile & PC Games</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">Slot & Casual Games</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Networking & Backend -->
+                <div class="glass-card rounded-2xl p-6 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl mb-5">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-white mb-3">Multiplayer & Cloud</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-amber-300 text-xs font-mono border border-slate-700">Photon PUN</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-amber-300 text-xs font-mono border border-slate-700">Node.js Multiplayer</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-amber-300 text-xs font-mono border border-slate-700">Turn-Based Multiplayer</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-amber-300 text-xs font-mono border border-slate-700">PlayFab</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">Microsoft Azure</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">AWS</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">Dedicated Servers</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">MLAPI / Netcode</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Tools & Optimization -->
+                <div class="glass-card rounded-2xl p-6 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl mb-5">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-white mb-3">Version Control & Systems</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-purple-300 text-xs font-mono border border-slate-700">Git & GitLab</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-purple-300 text-xs font-mono border border-slate-700">Unity Version Control</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-purple-300 text-xs font-mono border border-slate-700">SVN</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">Game-Flow Architecture</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700">Performance Tuning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <footer id="contact" class="py-16 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-emerald-500/5 to-amber-500/5 pointer-events-none"></div>
+                
+                <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs mb-3">
+                    LET'S BUILD GREAT GAMES TOGETHER
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mb-3">
+                    Ready for Your Next Game or Console Port?
+                </h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base mb-4">
+                    Open to SDE III / Lead Unity Developer roles, slot & gameplay architecture, multi-platform console porting (Switch, PS4/PS5, Xbox), VR simulations, and technical leadership.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-mono text-slate-300 mb-8">
+                    <a href="mailto:saikat.gamer.mi@gmail.com" class="px-3.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 text-cyan-300 flex items-center gap-2">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>saikat.gamer.mi@gmail.com</span>
+                    </a>
+                    <a href="tel:+916294787639" class="px-3.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 6294787639</span>
+                    </a>
+                    <span class="px-3.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-amber-400"></i>
+                        <span>Kolkata, West Bengal</span>
+                    </span>
+                </div>
+
+                <!-- Quick Links & Interactive Copy Widget -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-8">
+                    <a href="https://play.unity.com/en/user/daf34894-e878-4d3d-ac53-d1d03a6af3c3" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-sm font-medium text-slate-200 flex items-center gap-2 transition-all">
+                        <i class="fa-brands fa-unity text-cyan-400"></i>
+                        <span>Unity Play Profile</span>
+                    </a>
+                    <a href="https://play.google.com/store/apps/dev?id=8672260247477515229" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/50 text-sm font-medium text-slate-200 flex items-center gap-2 transition-all">
+                        <i class="fa-brands fa-google-play text-emerald-400"></i>
+                        <span>Shipped Mobile Store</span>
+                    </a>
+                    <button id="copy-portfolio-btn" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 hover:brightness-110 flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        <span id="copy-btn-text">Copy Portfolio Summary</span>
+                    </button>
+                </div>
+
+                <div class="text-xs text-slate-500 font-mono">
+                    &copy; <span id="current-year"></span> Saikat Mandal &bull; SDE III | Lead Unity Game Developer (11+ Years Experience)
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
+        <div class="relative w-full max-w-4xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden my-auto transform transition-all">
+            <!-- Close Button -->
+            <button id="close-modal-btn" aria-label="Close Modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-950/85 hover:bg-rose-500 text-white flex items-center justify-center border border-slate-700 transition-colors z-30 shadow-lg">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Interactive Screenshot & Video Gallery Viewer -->
+            <div class="bg-slate-950 border-b border-slate-800 p-4 sm:p-6">
+                <!-- Main Active Stage -->
+                <div class="relative aspect-video w-full max-h-[380px] rounded-xl overflow-hidden bg-slate-900 border border-slate-800 flex items-center justify-center group">
+                    <img id="modal-main-img" src="" alt="Project Screenshot" class="w-full h-full object-contain bg-slate-950 transition-all duration-300">
+                    <div id="modal-video-wrapper" class="hidden w-full h-full relative bg-slate-950">
+                        <iframe
+                            id="modal-video-iframe"
+                            src=""
+                            title="Gameplay Video"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            class="hidden w-full h-full border-0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                        <video
+                            id="modal-video-player"
+                            src=""
+                            controls
+                            playsinline
+                            preload="metadata"
+                            class="hidden w-full h-full object-contain bg-slate-950">
+                        </video>
+                        <a id="modal-video-external-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden absolute top-3 left-3 px-3 py-1.5 rounded-lg bg-slate-950/90 hover:bg-rose-600 text-slate-200 hover:text-white border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-lg">
+                            <i class="fa-brands fa-youtube text-rose-500"></i>
+                            <span>Open on YouTube</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Previous / Next Carousel Arrows -->
+                    <button id="gallery-prev-btn" aria-label="Previous Screenshot" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/80 hover:bg-cyan-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center transition-all shadow-lg">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button id="gallery-next-btn" aria-label="Next Screenshot" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/80 hover:bg-cyan-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center transition-all shadow-lg">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Thumbnail Strip (All 5 or 6 Screenshots) -->
+                <div id="modal-thumbnails" class="grid grid-cols-5 sm:grid-cols-6 gap-2.5 mt-3">
+                    <!-- Thumbnails injected dynamically -->
+                </div>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 sm:p-8 max-h-[55vh] overflow-y-auto space-y-6">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2" id="modal-badges"></div>
+                    <h3 id="modal-title" class="text-2xl sm:text-3xl font-display font-bold text-white"></h3>
+                    <p id="modal-subtitle" class="text-cyan-400 font-mono text-xs sm:text-sm mt-1"></p>
+                </div>
+
+                <p id="modal-description" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+
+                <!-- Key Contributions / Features -->
+                <div class="bg-slate-950/70 rounded-xl p-5 border border-slate-800">
+                    <h4 class="text-sm font-mono uppercase tracking-wider text-emerald-400 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Key Features & Engineering Contributions</span>
+                    </h4>
+                    <ul id="modal-contributions" class="space-y-2 text-sm text-slate-300"></ul>
+                </div>
+
+                <!-- Tech Tags -->
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technologies & Platforms</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Action Links (YouTube, Unity Play, Steam, Drive, Store) -->
+                <div id="modal-links" class="pt-4 border-t border-slate-800 flex flex-wrap gap-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-blocking Toast Notification -->
+    <div id="toast-msg" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/50 text-emerald-300 shadow-2xl text-sm font-medium">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-text">Copied to clipboard!</span>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        const BASE_IMAGE_URL = 'https://saikatmadhab.github.io/Portfolio/';
+
+        function makePlaceholderUrl(label, bgHex = '0f172a', textHex = '38bdf8') {
+            return `https://placehold.co/1280x720/${bgHex}/${textHex}?text=${encodeURIComponent(label)}`;
+        }
+
+        // ==========================================
+        // 1. FEATURED PROJECTS DATA (PERSONAL PROJECTS FIRST)
+        // ==========================================
+        const featuredProjects = [
+            {
+                id: 'wheel-run-3d',
+                title: 'Wheel Run 3D – Endless Runner',
+                subtitle: '3D Mobile Arcade Runner Game • Personal Project',
+                category: 'personal',
+                categoryLabel: 'Personal • Mobile',
+                placeholderColor: { bg: '0c4a6e', text: 'facc15' },
+                platforms: ['Android'],
+                tech: ['Unity', 'C#', 'Procedural Tracks', 'Mobile Input'],
+                summary: 'An engaging 3D mobile endless-runner game where players steer a rolling dual-wheel axle across elevated railway tracks, dodging oncoming trains while collecting coins across vibrant scenic landscapes.',
+                screenshots: [
+                    { src: `${BASE_IMAGE_URL}WheelRun3D/1.png`, caption: 'Screenshot 1: Railway Tracks, City Skyline & Coin Trail' },
+                    { src: `${BASE_IMAGE_URL}WheelRun3D/2.png`, caption: 'Screenshot 2: Elevated River Bridge & Multi-Track Switching' },
+                    { src: `${BASE_IMAGE_URL}WheelRun3D/3.png`, caption: 'Screenshot 3: Mobile Touch Controls, Coin & KM Distance HUD' },
+                    { src: `${BASE_IMAGE_URL}WheelRun3D/4.png`, caption: 'Screenshot 4: High-Speed Train Dodging at 4.728 KM' },
+                    { src: `${BASE_IMAGE_URL}WheelRun3D/5.png`, caption: 'Screenshot 5: Game Over Screen (Current vs. Highest KM)' }
+                ],
+                contributions: [
+                    'Designed and developed the complete game concept, physics-driven rolling mechanics, and track-switching controls.',
+                    'Created vibrant 3D environments featuring railway bridges, rivers, green hills, and city skylines.',
+                    'Implemented coin collection, progressive speed scaling, distance-based scoring (KM), and high-score persistence.'
+                ],
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/apps/details?id=com.mplusigames.wheelrun3d', icon: 'fa-brands fa-google-play', style: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold' },
+                    { label: 'Gameplay Video', url: 'https://www.youtube.com/watch?v=ekfhwWRivSg', icon: 'fa-brands fa-youtube', style: 'bg-rose-600 hover:bg-rose-500 text-white' },
+                    { label: 'Project Website', url: 'https://sites.google.com/view/wheelrun3d/', icon: 'fa-solid fa-globe', style: 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600' }
+                ]
+            },
+            {
+                id: 'fps-shooter',
+                title: 'FPS Shooter – 3D Combat Prototype',
+                subtitle: '3D First-Person Shooter Game • Personal Project',
+                category: 'personal',
+                categoryLabel: 'Personal • PC',
+                placeholderColor: { bg: '1e293b', text: 'f97316' },
+                platforms: ['PC', 'WebGL'],
+                tech: ['Unity', 'C#', 'FPS Mechanics', 'Enemy AI'],
+                summary: 'A 3D first-person shooter game set in a detailed mountain village combat arena with wooden structures, watchtowers, weapon pickups, recoil/firing mechanics, and enemy AI engagements.',
+                screenshots: [
+                    { src: `${BASE_IMAGE_URL}FPS_Shooter/1.png`, caption: 'Screenshot 1: Wooden Cabin Interior & Rifle HUD (30/30)' },
+                    { src: `${BASE_IMAGE_URL}FPS_Shooter/2.png`, caption: 'Screenshot 2: Outdoor Mountain Village Combat Engagement' },
+                    { src: `${BASE_IMAGE_URL}FPS_Shooter/3.png`, caption: 'Screenshot 3: Interactive Weapon Pickup Prompt ("Press E")' },
+                    { src: `${BASE_IMAGE_URL}FPS_Shooter/4.png`, caption: 'Screenshot 4: Barracks Interior Environment & Props' },
+                    { src: `${BASE_IMAGE_URL}FPS_Shooter/5.png`, caption: 'Screenshot 5: Active Firing, Muzzle Flash & Shell Ejection' },
+                    { src: `${BASE_IMAGE_URL}FPS_Shooter/6.png`, caption: 'Screenshot 6: Village Watchtower & Level Architecture' }
+                ],
+                contributions: [
+                    'Implemented responsive first-person movement, sprinting, aiming down sights, and camera look controls.',
+                    'Developed weapon equipping, ballistic firing, muzzle flash VFX, and ammunition HUD tracking.',
+                    'Integrated first-person weapon animations and tactical feedback.',
+                    'Built enemy character combat interactions and level layout with wooden cabins, fences, and watchtowers.'
+                ],
+                links: [
+                    { label: 'Play Live on Unity Play', url: 'https://play.unity.com/en/games/01cbc0c9-5b09-439e-8157-13d069aafcea/kargil', icon: 'fa-brands fa-unity', style: 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold' },
+                    { label: 'Gameplay Video', url: 'https://www.youtube.com/watch?v=a6fU0D8VmR0', icon: 'fa-brands fa-youtube', style: 'bg-rose-600 hover:bg-rose-500 text-white' }
+                ]
+            },
+            {
+                id: 'weapon-store',
+                title: 'Weapon Store & Customization System',
+                subtitle: '3D FPS Loadout & Upgrade System • Personal Project',
+                category: 'personal',
+                categoryLabel: 'Personal • PC',
+                placeholderColor: { bg: '111827', text: '2dd4bf' },
+                platforms: ['PC', 'WebGL'],
+                tech: ['Unity', 'C#', '3D UI/UX', 'Modular Architecture'],
+                summary: 'A modular, interactive 3D weapon armory and loadout system for first-person shooters featuring real-time 3D model inspection, multi-category browsing, stat comparisons, and stat upgrades.',
+                screenshots: [
+                    { src: `${BASE_IMAGE_URL}WeaponStore/1.png`, caption: 'Screenshot 1: Rifle Category — Chairgun 3D Preview & Stats' },
+                    { src: `${BASE_IMAGE_URL}WeaponStore/2.png`, caption: 'Screenshot 2: Rifle Category — Assault Rifle Blueprint & Stats' },
+                    { src: `${BASE_IMAGE_URL}WeaponStore/3.png`, caption: 'Screenshot 3: Grenade Category — StickyGrenade 3D Model' },
+                    { src: `${BASE_IMAGE_URL}WeaponStore/4.png`, caption: 'Screenshot 4: Plasma & Ordnance Category — SouthBomb' },
+                    { src: `${BASE_IMAGE_URL}WeaponStore/5.png`, caption: 'Screenshot 5: Bullets & Ammunition Category — FBW8' },
+                    { src: `${BASE_IMAGE_URL}WeaponStore/6.png`, caption: 'Screenshot 6: Shotgun Category — Combat Shotgun Loadout' }
+                ],
+                contributions: [
+                    'Developed a sleek interactive weapon store and loadout customization UI.',
+                    'Implemented categorized weapon browsing (Rifles, Pistols, Shotguns, Snipers, Assault, Marksman) and tactical equipment (Grenades, Knives, Bullets, Stun, Plasma).',
+                    'Engineered real-time 3D weapon preview rendering with dynamic shadows and blueprint schematics.',
+                    'Created visual stat bars and live upgrades for Weight, Accuracy, Range, Damage, and Fire Rate.',
+                    'Built a modular ScriptableObject/data-driven architecture supporting easy addition of new weapons.'
+                ],
+                links: [
+                    { label: 'Play Live on Unity Play', url: 'https://play.unity.com/en/games/50d160bd-2e74-4c8d-975a-07a42b497675/weapon-store', icon: 'fa-brands fa-unity', style: 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold' },
+                    { label: 'Gameplay Video', url: 'https://www.youtube.com/watch?v=Yqnr00JW5ZU', icon: 'fa-brands fa-youtube', style: 'bg-rose-600 hover:bg-rose-500 text-white' }
+                ]
+            },
+            {
+                id: 'equestriad',
+                title: 'Equestriad World Tour',
+                subtitle: 'Horse Sports Simulation • Lead Unity Game Developer',
+                category: 'mobile',
+                categoryLabel: 'Mobile Live-Ops',
+                placeholderColor: { bg: '064e3b', text: '34d399' },
+                platforms: ['Android', 'iOS'],
+                tech: ['Unity', 'C#', 'PlayFab', 'Azure'],
+                summary: 'Led Unity gameplay development for a realistic 3D equestrian sports simulation featuring competitive dressage, cross-country, and 5* show-jumping events alongside horse care and career progression.',
+                screenshots: [
+                    { src: `${BASE_IMAGE_URL}Equestriad/1.png`, caption: 'Screenshot 1: Free Ride Paddock Update' },
+                    { src: `${BASE_IMAGE_URL}Equestriad/2.png`, caption: 'Screenshot 2: 5* World Show-Jumping Stadium Event' },
+                    { src: `${BASE_IMAGE_URL}Equestriad/3.png`, caption: 'Screenshot 3: Stable Grooming, Care & Horse Training' },
+                    { src: `${BASE_IMAGE_URL}Equestriad/4.png`, caption: 'Screenshot 4: Cross-Country Obstacle Course Racing' },
+                    { src: `${BASE_IMAGE_URL}Equestriad/5.png`, caption: 'Screenshot 5: Competitive Dressage Arena' },
+                    { src: `${BASE_IMAGE_URL}Equestriad/6.png`, caption: 'Screenshot 6: Horse & Rider Tack Customization' }
+                ],
+                contributions: [
+                    'Developed and maintained core gameplay systems for a commercial equestrian sports simulation.',
+                    'Implemented responsive horse-riding mechanics, gait transitions, jumping physics, and rider controls.',
+                    'Integrated competitive event systems for dressage, cross-country, and show-jumping tournaments.',
+                    'Built horse training, grooming, customization, and career progression loops.',
+                    'Integrated cloud services via PlayFab and Azure alongside mobile frame-rate optimization and stability fixes.'
+                ],
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/apps/details?id=com.equusports.equestriad', icon: 'fa-brands fa-google-play', style: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold' }
+                ]
+            },
+            {
+                id: 'cooking-team-restaurant',
+                title: 'Cooking Team: Restaurant Games',
+                subtitle: 'Cooking Simulation / Time Management • Game Developer',
+                category: 'mobile',
+                categoryLabel: 'Mobile • Simulation',
+                placeholderColor: { bg: '451a03', text: 'fbbf24' },
+                platforms: ['Android', 'iOS'],
+                tech: ['Unity', 'C#', 'Time Management', 'Mobile Optimization'],
+                summary: 'Worked on a mobile restaurant simulation game featuring fast-paced cooking and time-management gameplay. The game involves preparing food, managing customer orders, serving customers, upgrading kitchen equipment, unlocking restaurants, and progressing through challenging levels.',
+                screenshots: [
+                    { src: `${BASE_IMAGE_URL}CookingTeam/1.jpg`, caption: 'Screenshot 1: Fast-Paced Kitchen & Customer Order Gameplay' },
+                    { src: `${BASE_IMAGE_URL}CookingTeam/2.jpg`, caption: 'Screenshot 2: Food Preparation, Combos & Boosters' },
+                    { src: `${BASE_IMAGE_URL}CookingTeam/3.jpg`, caption: 'Screenshot 3: Kitchen Equipment & Restaurant Upgrades' },
+                    { src: `${BASE_IMAGE_URL}CookingTeam/4.jpg`, caption: 'Screenshot 4: Restaurant Customization & Level Progression' },
+                    { src: `${BASE_IMAGE_URL}CookingTeam/5.jpg`, caption: 'Screenshot 5: New Restaurant Unlock & Daily Challenges' },
+                    { src: `${BASE_IMAGE_URL}CookingTeam/6.jpg`, caption: 'Screenshot 6: High-Combo Serving & Reward Milestones' }
+                ],
+                contributions: [
+                    'Developed gameplay mechanics and systems using Unity and C#.',
+                    'Implemented cooking workflows, food preparation, customer orders, and serving mechanics.',
+                    'Worked on level progression, gameplay difficulty, and reward systems.',
+                    'Developed restaurant and kitchen upgrade systems.',
+                    'Implemented boosters, combos, and gameplay progression mechanics.',
+                    'Integrated gameplay UI, animations, feedback, and player interactions.',
+                    'Worked on restaurant customization and progression features.',
+                    'Debugged gameplay issues and optimized performance for mobile devices.'
+                ],
+                links: [
+                    { label: 'Gameplay Video', url: 'https://www.youtube.com/watch?v=vYp1gmOX9JE', icon: 'fa-brands fa-youtube', style: 'bg-rose-600 hover:bg-rose-500 text-white' },
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/apps/details?id=com.cookingteamrestaurant', icon: 'fa-brands fa-google-play', style: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold' },
+                    { label: 'Apple App Store', url: 'https://apps.apple.com/hk/app/cooking-team-restaurant-games/id1522265683?l=en-GB', icon: 'fa-brands fa-app-store-ios', style: 'bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold' }
+                ]
+            },
+            {
+                id: 'human-anatomy-vr',
+                title: 'Human Anatomy VR Simulation',
+                subtitle: 'Standalone VR Educational Simulation • Oculus Quest',
+                category: 'vr',
+                categoryLabel: 'VR / Simulation',
+                placeholderColor: { bg: '090d16', text: '22d3ee' },
+                platforms: ['Oculus Quest (Standalone VR)'],
+                tech: ['Unity', 'C#', 'Oculus VR SDK', '3D Spatial UI'],
+                summary: 'An immersive standalone virtual reality medical and educational simulation for Oculus Quest enabling spatial exploration of multi-layered 3D human anatomy systems and contextual learning.',
+                screenshots: [
+                    { src: `${BASE_IMAGE_URL}HumanAnatomy/1.png`, caption: 'Screenshot 1: Human Anatomy VR Title Splash Screen' },
+                    { src: `${BASE_IMAGE_URL}HumanAnatomy/2.png`, caption: 'Screenshot 2: VR Controller Gender Model Selection' },
+                    { src: `${BASE_IMAGE_URL}HumanAnatomy/3.png`, caption: 'Screenshot 3: Body Region Selector (Head, Torso, Limbs)' },
+                    { src: `${BASE_IMAGE_URL}HumanAnatomy/4.png`, caption: 'Screenshot 4: Lower Limb Part Inspection & Info Panel' },
+                    { src: `${BASE_IMAGE_URL}HumanAnatomy/5.png`, caption: 'Screenshot 5: Anatomical Layers (Skin, Muscular, Skeletal)' },
+                    { src: `${BASE_IMAGE_URL}HumanAnatomy/6.png`, caption: 'Screenshot 6: Femur & Skeletal System Audio/Text Guide' }
+                ],
+                contributions: [
+                    'Architected an immersive standalone VR experience optimized for Oculus Quest mobile VR hardware.',
+                    'Implemented VR controller raycast navigation, part grabbing, and 3D anatomical part highlighting.',
+                    'Built multi-layer anatomical exploration across Tissue, Skin, Muscular, and Skeletal systems.',
+                    'Developed body-region filtering for Head & Neck, Torso, Upper Limbs, Abdomen, and Lower Limbs.',
+                    'Integrated contextual 3D spatial UI panels with educational descriptions and audio narration.'
+                ],
+                links: [
+                    { label: 'Watch VR Demo Video', url: 'https://drive.google.com/file/d/1igJQsrzx47MY4EZd1ZgUYdHmQ_nY5RZd', icon: 'fa-brands fa-google-drive', style: 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold' }
+                ]
+            },
+            {
+                id: 'skylect-vr',
+                title: 'SKYLECT – Immersive Education & VR Collaboration Platform',
+                subtitle: 'Educational VR / Metaverse / Collaborative Virtual Environment • Unity Developer / VR Developer',
+                category: 'vr',
+                categoryLabel: 'VR / Collaboration',
+                placeholderColor: { bg: '0f172a', text: '38bdf8' },
+                platforms: ['VR Headsets', 'Windows', 'Android', 'Huawei AppGallery', 'VIVEPORT'],
+                tech: ['Unity', 'C#', 'VR Interactions', 'Avatar Collaboration'],
+                summary: 'Contributed to the development of SKYLECT, a cross-platform immersive learning and collaboration platform designed for education, professional training, and interactive virtual experiences. The platform enables users to explore virtual environments, interact with 3D content, collaborate with other users through avatars, and participate in immersive learning and training sessions.',
+                screenshots: [
+                    { src: `${BASE_IMAGE_URL}Skylect/1.jpg`, caption: 'Screenshot 1: SKYLECT Collaborative Virtual Environment' },
+                    { src: `${BASE_IMAGE_URL}Skylect/2.jpg`, caption: 'Screenshot 2: Avatar Interaction & Multi-User Learning Session' },
+                    { src: `${BASE_IMAGE_URL}Skylect/3.jpg`, caption: 'Screenshot 3: Interactive 3D Educational Content & VR UI' },
+                    { src: `${BASE_IMAGE_URL}Skylect/4.jpg`, caption: 'Screenshot 4: Cross-Platform Virtual Training Workspace' },
+                    { src: `${BASE_IMAGE_URL}Skylect/5.jpg`, caption: 'Screenshot 5: VR Navigation & Spatial Scene Exploration' },
+                    { src: `${BASE_IMAGE_URL}Skylect/6.jpg`, caption: 'Screenshot 6: VR Navigation & Spatial Scene Exploration' }
+                ],
+                contributions: [
+                    'Developed immersive virtual experiences and interactive systems using Unity and C#.',
+                    'Implemented VR interactions, navigation, and user interaction systems.',
+                    'Worked on avatar-based interaction and collaborative virtual environments.',
+                    'Integrated interactive 3D content and educational experiences.',
+                    'Developed UI systems and navigation for VR and non-VR environments.',
+                    'Supported cross-platform deployment across VR headsets, desktop, and mobile devices.',
+                    'Worked on platform compatibility, optimization, and performance improvements.',
+                    'Contributed to interactive learning, virtual training, and multi-user experiences.',
+                    'Implemented and maintained gameplay/application systems and resolved technical issues.'
+                ],
+                links: [
+                    { label: 'Gameplay Video', url: 'https://assets-global.viveport.com/vr_developer_published_assets/app/ee2fc762-4865-4077-a0c8-873cbb0b8494/video/video_1_v1597905491.mp4', icon: 'fa-solid fa-film', style: 'bg-rose-600 hover:bg-rose-500 text-white' },
+                    { label: 'Official Website', url: 'https://www.skylect.com/', icon: 'fa-solid fa-globe', style: 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold' },
+                    { label: 'Huawei AppGallery', url: 'https://appgallery.huawei.com/#/app/C103236453', icon: 'fa-solid fa-mobile-screen-button', style: 'bg-rose-600 hover:bg-rose-500 text-white' },
+                    { label: 'VIVEPORT', url: 'https://www.viveport.com/ee2fc762-4865-4077-a0c8-873cbb0b8494', icon: 'fa-solid fa-vr-cardboard', style: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold' }
+                ]
+            },
+            {
+                id: 'lacuna',
+                title: 'Lacuna – A Sci-Fi Noir Adventure',
+                subtitle: 'Console Porting • Senior Unity Game Developer',
+                category: 'console',
+                categoryLabel: 'Console Porting',
+                placeholderColor: { bg: '0f172a', text: '38bdf8' },
+                platforms: ['Nintendo Switch', 'Xbox', 'PlayStation 5'],
+                tech: ['Unity', 'C#', 'Rewired', 'Console SDKs'],
+                summary: 'Ported and adapted the critically acclaimed story-driven 2D sci-fi detective adventure to Nintendo Switch, Xbox, and PlayStation 5, delivering seamless gamepad controls and certified console performance.',
+                screenshots: [
+                    { src: `${BASE_IMAGE_URL}Lacuna/1.png`, caption: 'Screenshot 1: Lacuna Key Art & Console Cover' },
+                    { src: `${BASE_IMAGE_URL}Lacuna/2.png`, caption: 'Screenshot 2: Stargazer Bistro Dialogue System' },
+                    { src: `${BASE_IMAGE_URL}Lacuna/3.png`, caption: 'Screenshot 3: Noir Bar Investigation & HUD' },
+                    { src: `${BASE_IMAGE_URL}Lacuna/4.png`, caption: 'Screenshot 4: In-Game E-Mails & Clues Terminal UI' },
+                    { src: `${BASE_IMAGE_URL}Lacuna/5.png`, caption: 'Screenshot 5: Ghara City Balcony Rooftop Scene' },
+                    { src: `${BASE_IMAGE_URL}Lacuna/6.png`, caption: 'Screenshot 6: Case Sheet & Objectives Progression' }
+                ],
+                contributions: [
+                    'Ported and adapted the full game architecture for Nintendo Switch, Xbox, and PlayStation 5.',
+                    'Integrated console controller support and platform-specific input systems using Rewired.',
+                    'Adapted gameplay interactions, dialogue trees, and UI navigation for ergonomic gamepad controls.',
+                    'Implemented platform-specific compliance features, achievements, and save-data integrations.',
+                    'Executed performance optimization, memory management, and hardware compatibility tuning across SKUs.',
+                    'Supported console build integration, certification debugging, and QA release preparation.'
+                ],
+                links: [
+                    { label: 'Watch Console Trailer', url: 'https://www.youtube.com/watch?v=cFBNYh8y2Yo', icon: 'fa-brands fa-youtube', style: 'bg-rose-600 hover:bg-rose-500 text-white' },
+                    { label: 'View on Steam', url: 'https://store.steampowered.com/app/1364100/Lacuna/', icon: 'fa-brands fa-steam', style: 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600' }
+                ]
+            },
+            {
+                id: 'pizza-connection-3',
+                title: 'Pizza Connection 3',
+                subtitle: 'Console Porting • Senior Unity Game Developer',
+                category: 'console',
+                categoryLabel: 'Console Porting',
+                placeholderColor: { bg: '1c1917', text: 'fbbf24' },
+                platforms: ['Nintendo Switch', 'Xbox', 'PlayStation'],
+                tech: ['Unity', 'C#', 'Rewired', 'Memory Optimization'],
+                summary: 'Adapted the intricate PC restaurant management and business simulation tycoon for console platforms, transforming complex mouse-driven management UI into intuitive gamepad navigation.',
+                screenshots: [
+                    { src: `${BASE_IMAGE_URL}PizzaConnection3/1.png`, caption: 'Screenshot 1: Pizza Connection 3 Key Art Banner' },
+                    { src: `${BASE_IMAGE_URL}PizzaConnection3/2.png`, caption: 'Screenshot 2: Bakehouse Custom Pizza Creator UI' },
+                    { src: `${BASE_IMAGE_URL}PizzaConnection3/3.png`, caption: 'Screenshot 3: Isometric City District Overview' },
+                    { src: `${BASE_IMAGE_URL}PizzaConnection3/4.png`, caption: 'Screenshot 4: Restaurant Interior & Kitchen Management' },
+                    { src: `${BASE_IMAGE_URL}PizzaConnection3/5.png`, caption: 'Screenshot 5: Rome Colosseum Landmark & Traffic' },
+                    { src: `${BASE_IMAGE_URL}PizzaConnection3/6.png`, caption: 'Screenshot 6: London District Expansion Map' }
+                ],
+                contributions: [
+                    'Ported and adapted core tycoon simulation systems for Nintendo Switch, Xbox, and PlayStation.',
+                    'Engineered console controller support and radial/grid input handling via Rewired.',
+                    'Redesigned and adapted complex UI navigation and pizza-creator interactions for gamepad controls.',
+                    'Optimized runtime performance, memory footprint, and asset resource management for console hardware.',
+                    'Resolved platform-specific bugs and supported final console build testing and release preparation.'
+                ],
+                links: [
+                    { label: 'Console Trailer', url: 'https://www.youtube.com/watch?v=NHzktImRA8Q', icon: 'fa-brands fa-youtube', style: 'bg-rose-600 hover:bg-rose-500 text-white' },
+                    { label: 'Console Gameplay', url: 'https://www.youtube.com/watch?v=G5iJXs7Df-c', icon: 'fa-solid fa-play', style: 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold' }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. COMPLETE 30 OTHER PROJECTS DATA (UTILITIES & NON-GAMES FIRST, GAMES LAST)
+        // ==========================================
+        const otherProjects = [
+            { name: 'L&T', category: 'utility', badge: 'VR (Cardboard / Oculus Go)', badgeColor: 'purple', desc: 'Google Cardboard and Oculus Go VR application demonstrating L&T construction processes.' },
+            {
+                name: 'RoboChef',
+                category: 'utility',
+                badge: 'App Store • EdTech',
+                badgeColor: 'cyan',
+                desc: 'Interactive educational game teaching logic and culinary sequencing.',
+                links: [
+                    { label: 'Apple App Store', url: 'https://apps.apple.com/us/search?term=RoboChef', icon: 'fa-brands fa-app-store-ios', store: 'apple' }
+                ]
+            },
+            { name: 'Image Slider', category: 'utility', badge: 'Windows Utility', badgeColor: 'purple', desc: 'Lightweight desktop image-viewer and slideshow application for Windows.' },
+            { name: 'Bengali Keyboard', category: 'utility', badge: 'Windows Utility', badgeColor: 'purple', desc: 'Custom phonetic/layout Bengali typing keyboard utility for Windows.' },
+            { name: 'Computer Shutdowner', category: 'utility', badge: 'Windows Utility', badgeColor: 'purple', desc: 'Windows system utility to schedule automated shutdown, restart, or log off.' },
+            { name: 'Application/File Opener', category: 'utility', badge: 'Windows Utility', badgeColor: 'purple', desc: 'Windows productivity utility to launch applications or files on a custom timer.' },
+            {
+                name: 'SmartFeud',
+                category: 'board',
+                badge: 'Play Store',
+                badgeColor: 'emerald',
+                desc: 'Online multiplayer Scrabble-style word game similar to WordFeud.',
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/search?q=SmartFeud&c=apps', icon: 'fa-brands fa-google-play', store: 'play' }
+                ]
+            },
+            { name: 'Word Checker', category: 'board', badge: 'Word Game', badgeColor: 'slate', desc: 'Fast-paced vocabulary validation and word-checking puzzle game.' },
+            { name: 'Black Jack', category: 'board', badge: 'Single & Multiplayer', badgeColor: 'amber', desc: 'Single-player and multiplayer casino blackjack card game.' },
+            { name: 'Slot Machine', category: 'board', badge: 'Casino', badgeColor: 'slate', desc: 'Classic casino slot-machine simulation with animated reels and payout logic.' },
+            { name: 'Ludo Kill', category: 'board', badge: 'Wi-Fi Hotspot & AI', badgeColor: 'cyan', desc: 'Ludo board game featuring custom combat rules, local Wi-Fi hotspot multiplayer, and AI opponents.' },
+            {
+                name: 'The Money Quiz',
+                category: 'board',
+                badge: 'Play Store',
+                badgeColor: 'emerald',
+                desc: 'Interactive general knowledge and trivia challenge game.',
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/search?q=The%20Money%20Quiz&c=apps', icon: 'fa-brands fa-google-play', store: 'play' }
+                ]
+            },
+            {
+                name: 'Chip In Poker',
+                category: 'board',
+                badge: 'Play Store • Multiplayer',
+                badgeColor: 'emerald',
+                desc: 'Online multiplayer Texas Hold’em style poker game.',
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/search?q=Chip%20In%20Poker&c=apps', icon: 'fa-brands fa-google-play', store: 'play' }
+                ]
+            },
+            {
+                name: 'Ultimate Battle Checker',
+                category: 'board',
+                badge: 'Play Store • Multiplayer',
+                badgeColor: 'emerald',
+                desc: 'Single-player and multiplayer strategy checkers game.',
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/search?q=Ultimate%20Battle%20Checker&c=apps', icon: 'fa-brands fa-google-play', store: 'play' }
+                ]
+            },
+            {
+                name: 'Cavern Climbers',
+                category: 'casual',
+                badge: 'Play Store',
+                badgeColor: 'emerald',
+                desc: 'Fast-paced platformer focused on combo jumping and gem collection.',
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/search?q=Cavern%20Climbers&c=apps', icon: 'fa-brands fa-google-play', store: 'play' }
+                ]
+            },
+            { name: 'Voxo Farm', category: 'casual', badge: 'In Progress', badgeColor: 'amber', desc: 'Stylized voxel farming simulator featuring crop management and expansion (in progress).' },
+            { name: 'Rock Balancing', category: 'casual', badge: 'Physics Arcade', badgeColor: 'slate', desc: 'Precision physics game about balancing an object on a movable rock.' },
+            { name: 'Obstacle Passing', category: 'casual', badge: '2D Arcade', badgeColor: 'slate', desc: '2D reflex game involving top-down moving obstacles and precision gap navigation.' },
+            { name: 'Space Shuttle', category: 'casual', badge: '2D Arcade', badgeColor: 'slate', desc: '2D space-shuttle navigation game set inside a hazardous sci-fi tunnel.' },
+            { name: "Nero's Adventure", category: 'casual', badge: '2D Platformer', badgeColor: 'slate', desc: 'Classic arcade side-scrolling adventure platformer inspired by Super Mario.' },
+            { name: 'Garden Makeover', category: 'casual', badge: 'Simulation', badgeColor: 'slate', desc: 'Isometric garden-decoration and landscape design simulation game.' },
+            {
+                name: 'Helicopter Man',
+                category: 'casual',
+                badge: 'Play Store',
+                badgeColor: 'emerald',
+                desc: 'Endless arcade flight and obstacle-dodging mobile game.',
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/search?q=Helicopter%20Man&c=apps', icon: 'fa-brands fa-google-play', store: 'play' }
+                ]
+            },
+            {
+                name: 'Speed Gods',
+                category: 'casual',
+                badge: 'Play Store | App Store',
+                badgeColor: 'emerald',
+                desc: 'High-speed endless arcade racing game across dynamic highways.',
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/search?q=Speed%20Gods&c=apps', icon: 'fa-brands fa-google-play', store: 'play' },
+                    { label: 'Apple App Store', url: 'https://apps.apple.com/us/search?term=Speed%20Gods', icon: 'fa-brands fa-app-store-ios', store: 'apple' }
+                ]
+            },
+            {
+                name: 'Gang Wars: Battle Royale',
+                category: 'multiplayer',
+                badge: 'Play Store • Photon/PlayFab',
+                badgeColor: 'amber',
+                desc: 'Single-player and multiplayer game using Photon networking, PlayFab dedicated-server hosting, and sockets for private matches.',
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/search?q=Gang%20Wars%20Battle%20Royale&c=apps', icon: 'fa-brands fa-google-play', store: 'play' }
+                ]
+            },
+            {
+                name: 'Panzer Fury',
+                category: 'multiplayer',
+                badge: 'Play Store | App Store',
+                badgeColor: 'emerald',
+                desc: 'Single-player and multiplayer tank combat game powered by Photon networking.',
+                links: [
+                    { label: 'Google Play Store', url: 'https://play.google.com/store/search?q=Panzer%20Fury&c=apps', icon: 'fa-brands fa-google-play', store: 'play' },
+                    { label: 'Apple App Store', url: 'https://apps.apple.com/us/search?term=Panzer%20Fury', icon: 'fa-brands fa-app-store-ios', store: 'apple' }
+                ]
+            },
+            { name: 'Block Wars', category: 'multiplayer', badge: 'Strategy', badgeColor: 'cyan', desc: 'Clash of Clans-style base building and tactical troop battle game.' },
+            { name: 'FPS', category: 'multiplayer', badge: '3D Action', badgeColor: 'rose', desc: 'First-person shooter game featuring tactical combat and weapon mechanics.' },
+            { name: 'Prime Target', category: 'multiplayer', badge: '2D Shooter', badgeColor: 'rose', desc: 'Action-packed 2D shooting game with precision aiming challenges.' }
+        ];
+
+        // ==========================================
+        // 3. RENDER FEATURED PROJECTS & FILTER LOGIC
+        // ==========================================
+        const featuredGrid = document.getElementById('featured-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderFeaturedProjects(filter = 'all') {
+            featuredGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? featuredProjects 
+                : featuredProjects.filter(p => p.category === filter || (filter === 'mobile' && p.id === 'wheel-run-3d'));
+
+            filtered.forEach(project => {
+                const card = document.createElement('article');
+                card.className = 'glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 group cursor-pointer';
+                card.setAttribute('data-project-id', project.id);
+
+                const primaryShot = project.screenshots[0];
+                const fallbackUrl = makePlaceholderUrl(
+                    `${project.title} — Cover`,
+                    project.placeholderColor.bg,
+                    project.placeholderColor.text
+                );
+
+                const mediaIconsHtml = (project.links || []).map(link => {
+                    let badgeStyle = 'bg-slate-800/90 text-slate-300 border-slate-700 hover:border-cyan-400 hover:text-cyan-300';
+                    if (link.url.includes('youtube.com') || link.url.includes('youtu.be') || link.url.endsWith('.mp4')) {
+                        badgeStyle = 'bg-rose-600/20 text-rose-400 border-rose-500/40 hover:bg-rose-600/35';
+                    } else if (link.url.includes('play.unity.com')) {
+                        badgeStyle = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40 hover:bg-cyan-500/30';
+                    } else if (link.url.includes('play.google.com')) {
+                        badgeStyle = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30';
+                    } else if (link.url.includes('steampowered.com')) {
+                        badgeStyle = 'bg-blue-500/15 text-blue-300 border-blue-500/40 hover:bg-blue-500/30';
+                    } else if (link.url.includes('drive.google.com')) {
+                        badgeStyle = 'bg-amber-500/15 text-amber-300 border-amber-500/40 hover:bg-amber-500/30';
+                    }
+
+                    return `<a href="${link.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" title="${link.label}" aria-label="${link.label}" class="w-8 h-8 rounded-lg border flex items-center justify-center text-xs transition-all ${badgeStyle}">
+                                <i class="${link.icon}"></i>
+                            </a>`;
+                }).join('');
+
+                const platformPills = project.platforms.map(pl => 
+                    `<span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-300 text-[11px] font-mono border border-slate-700">${pl}</span>`
+                ).join('');
+
+                const techPills = project.tech.map(t => 
+                    `<span class="px-2.5 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 text-xs font-mono">${t}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Image Header -->
+                        <div class="relative aspect-video w-full overflow-hidden bg-slate-950 border-b border-slate-800">
+                            <img 
+                                src="${primaryShot.src}" 
+                                alt="${primaryShot.caption}"
+                                onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <!-- Top-Left Screenshot Count Badge -->
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md text-[11px] font-mono font-medium text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5">
+                                <i class="fa-regular fa-images"></i>
+                                <span>${project.screenshots.length} Screenshots</span>
+                            </span>
+                            <!-- Top-Right Category Badge -->
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md text-[11px] font-mono font-semibold text-amber-300 border border-amber-500/30">
+                                ${project.categoryLabel}
+                            </span>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                ${platformPills}
+                            </div>
+                            <h3 class="text-xl font-display font-bold text-white group-hover:text-cyan-400 transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs font-mono text-emerald-400 mt-1 mb-3">
+                                ${project.subtitle}
+                            </p>
+                            <p class="text-slate-400 text-sm line-clamp-3 leading-relaxed">
+                                ${project.summary}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-6 pb-6 pt-2 space-y-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${techPills}
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                ${mediaIconsHtml}
+                            </div>
+                            <button class="text-xs sm:text-sm font-semibold text-cyan-400 group-hover:text-cyan-300 flex items-center gap-1.5 shrink-0">
+                                <span>Inspect Gallery (${project.screenshots.length})</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openProjectModal(project));
+                featuredGrid.appendChild(card);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-cyan-500', 'text-slate-950', 'shadow-md', 'shadow-cyan-500/20');
+                    b.classList.add('bg-slate-800/90', 'text-slate-300', 'border', 'border-slate-700');
+                });
+                btn.classList.add('active', 'bg-cyan-500', 'text-slate-950', 'shadow-md', 'shadow-cyan-500/20');
+                btn.classList.remove('bg-slate-800/90', 'text-slate-300', 'border', 'border-slate-700');
+                renderFeaturedProjects(btn.dataset.filter);
+            });
+        });
+
+        // ==========================================
+        // 4. PROJECT DETAIL MODAL & SCREENSHOT GALLERY
+        // ==========================================
+        const modal = document.getElementById('project-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalMainImg = document.getElementById('modal-main-img');
+        const modalVideoWrapper = document.getElementById('modal-video-wrapper');
+        const modalVideoIframe = document.getElementById('modal-video-iframe');
+        const modalVideoPlayer = document.getElementById('modal-video-player');
+        const modalVideoExternalBtn = document.getElementById('modal-video-external-btn');
+        const modalThumbnails = document.getElementById('modal-thumbnails');
+        let activeModalProject = null;
+        let activeMediaItems = [];
+        let activeSlideIndex = 0;
+
+        function getYouTubeVideoId(url) {
+            if (!url) return null;
+            const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&?/]+)/);
+            return match ? match[1] : null;
+        }
+
+        function isDirectVideoUrl(url) {
+            if (!url) return false;
+            return /\.(mp4|webm|ogg)(\?.*)?$/i.test(url);
+        }
+
+        function resetVideoPlayback() {
+            if (modalVideoIframe) {
+                modalVideoIframe.src = '';
+                modalVideoIframe.classList.add('hidden');
+            }
+            if (modalVideoPlayer) {
+                modalVideoPlayer.pause();
+                modalVideoPlayer.removeAttribute('src');
+                modalVideoPlayer.load();
+                modalVideoPlayer.classList.add('hidden');
+            }
+            if (modalVideoExternalBtn) {
+                modalVideoExternalBtn.classList.add('hidden');
+            }
+        }
+
+        function updateModalGallery(index) {
+            if (!activeModalProject || activeMediaItems.length === 0) return;
+            const total = activeMediaItems.length;
+            activeSlideIndex = (index + total) % total;
+
+            const item = activeMediaItems[activeSlideIndex];
+
+            if (item.type === 'video') {
+                resetVideoPlayback();
+                if (modalMainImg) modalMainImg.classList.add('hidden');
+                if (modalVideoWrapper) modalVideoWrapper.classList.remove('hidden');
+
+                if (item.videoKind === 'youtube' && modalVideoIframe) {
+                    modalVideoIframe.src = `https://www.youtube.com/embed/${item.videoId}?rel=0&playsinline=1`;
+                    modalVideoIframe.classList.remove('hidden');
+                    if (modalVideoExternalBtn) {
+                        modalVideoExternalBtn.href = item.watchUrl;
+                        modalVideoExternalBtn.classList.remove('hidden');
+                    }
+                } else if (item.videoKind === 'file' && modalVideoPlayer) {
+                    modalVideoPlayer.src = item.watchUrl;
+                    modalVideoPlayer.classList.remove('hidden');
+                }
+            } else {
+                resetVideoPlayback();
+                if (modalVideoWrapper) modalVideoWrapper.classList.add('hidden');
+                if (modalMainImg) {
+                    modalMainImg.classList.remove('hidden');
+
+                    const fallbackUrl = makePlaceholderUrl(
+                        `${activeModalProject.title} — ${item.caption}`,
+                        activeModalProject.placeholderColor.bg,
+                        activeModalProject.placeholderColor.text
+                    );
+
+                    modalMainImg.onerror = function() {
+                        this.onerror = null;
+                        this.src = fallbackUrl;
+                    };
+                    modalMainImg.src = item.src;
+                    modalMainImg.alt = item.caption;
+                }
+            }
+
+            // Highlight active thumbnail
+            const thumbs = modalThumbnails ? modalThumbnails.querySelectorAll('button') : [];
+            thumbs.forEach((btn, i) => {
+                if (i === activeSlideIndex) {
+                    btn.classList.add('ring-2', 'ring-cyan-400', 'opacity-100');
+                    btn.classList.remove('opacity-60');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-cyan-400', 'opacity-100');
+                    btn.classList.add('opacity-60');
+                }
+            });
+        }
+
+        function openProjectModal(project) {
+            activeModalProject = project;
+            activeSlideIndex = 0;
+
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-subtitle').textContent = project.subtitle;
+            document.getElementById('modal-description').textContent = project.summary;
+
+            // Build combined media list (Videos first if available, followed by screenshots)
+            activeMediaItems = [];
+            const videoLinks = (project.links || []).filter(l => getYouTubeVideoId(l.url) || isDirectVideoUrl(l.url));
+            videoLinks.forEach((vidLink, idx) => {
+                const videoId = getYouTubeVideoId(vidLink.url);
+                const coverShot = project.screenshots[idx] || project.screenshots[0];
+                activeMediaItems.push({
+                    type: 'video',
+                    videoKind: videoId ? 'youtube' : 'file',
+                    videoId: videoId,
+                    watchUrl: vidLink.url,
+                    label: vidLink.label,
+                    thumbSrc: coverShot ? coverShot.src : (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : makePlaceholderUrl(project.title, project.placeholderColor.bg, project.placeholderColor.text))
+                });
+            });
+
+            project.screenshots.forEach(shot => {
+                activeMediaItems.push({
+                    type: 'image',
+                    src: shot.src,
+                    caption: shot.caption
+                });
+            });
+
+            // Render Thumbnails Strip
+            modalThumbnails.innerHTML = '';
+            activeMediaItems.forEach((item, idx) => {
+                const thumbFallback = makePlaceholderUrl(
+                    item.type === 'video' ? 'Video' : 'Preview',
+                    project.placeholderColor.bg,
+                    project.placeholderColor.text
+                );
+                const thumbBtn = document.createElement('button');
+                thumbBtn.type = 'button';
+                thumbBtn.className = 'relative aspect-video rounded-lg overflow-hidden bg-slate-900 border border-slate-700 hover:opacity-100 transition-all focus:outline-none';
+                
+                if (item.type === 'video') {
+                    thumbBtn.innerHTML = `
+                        <img 
+                            src="${item.thumbSrc}" 
+                            alt="${item.label}"
+                            onerror="this.onerror=null; this.src='${thumbFallback}';"
+                            class="w-full h-full object-cover brightness-75"
+                        >
+                        <span class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-md">
+                                <i class="fa-solid fa-play text-[10px] ml-0.5"></i>
+                            </span>
+                        </span>
+                    `;
+                } else {
+                    thumbBtn.innerHTML = `
+                        <img 
+                            src="${item.src}" 
+                            alt="${item.caption}"
+                            onerror="this.onerror=null; this.src='${thumbFallback}';"
+                            class="w-full h-full object-cover"
+                        >
+                    `;
+                }
+
+                thumbBtn.addEventListener('click', () => updateModalGallery(idx));
+                modalThumbnails.appendChild(thumbBtn);
+            });
+
+            updateModalGallery(0);
+
+            // Badges
+            const badgesEl = document.getElementById('modal-badges');
+            badgesEl.innerHTML = project.platforms.map(p => 
+                `<span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-mono border border-slate-700">${p}</span>`
+            ).join('');
+
+            // Contributions
+            const contribEl = document.getElementById('modal-contributions');
+            contribEl.innerHTML = project.contributions.map(item => 
+                `<li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-caret-right text-cyan-400 mt-1"></i>
+                    <span>${item}</span>
+                </li>`
+            ).join('');
+
+            // Tech Tags
+            const tagsEl = document.getElementById('modal-tags');
+            tagsEl.innerHTML = project.tech.map(t => 
+                `<span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-xs font-mono">${t}</span>`
+            ).join('');
+
+            // Action Links
+            const linksEl = document.getElementById('modal-links');
+            if (linksEl) {
+                linksEl.innerHTML = (project.links || []).map(link => 
+                    `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all ${link.style}">
+                        <i class="${link.icon}"></i>
+                        <span>${link.label}</span>
+                    </a>`
+                ).join('');
+            }
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            resetVideoPlayback();
+            if (modalVideoWrapper) modalVideoWrapper.classList.add('hidden');
+            if (modalMainImg) modalMainImg.classList.remove('hidden');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            document.body.style.overflow = '';
+            activeModalProject = null;
+        }
+
+        const galleryPrevBtn = document.getElementById('gallery-prev-btn');
+        if (galleryPrevBtn) {
+            galleryPrevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updateModalGallery(activeSlideIndex - 1);
+            });
+        }
+
+        const galleryNextBtn = document.getElementById('gallery-next-btn');
+        if (galleryNextBtn) {
+            galleryNextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updateModalGallery(activeSlideIndex + 1);
+            });
+        }
+
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', closeProjectModal);
+        }
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeProjectModal();
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (!modal || modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeProjectModal();
+            if (e.key === 'ArrowLeft') updateModalGallery(activeSlideIndex - 1);
+            if (e.key === 'ArrowRight') updateModalGallery(activeSlideIndex + 1);
+        });
+
+        // ==========================================
+        // 5. RENDER & FILTER 30 OTHER PROJECTS
+        // ==========================================
+        const catalogGrid = document.getElementById('catalog-grid');
+        const catalogEmpty = document.getElementById('catalog-empty');
+        const catalogSearch = document.getElementById('catalog-search');
+        const catBtns = document.querySelectorAll('.cat-btn');
+        let currentCat = 'all';
+
+        function getBadgeClasses(color) {
+            const map = {
+                emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+                purple: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+                cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+                rose: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+                slate: 'bg-slate-800 text-slate-300 border-slate-700'
+            };
+            return map[color] || map.slate;
+        }
+
+        function getCategoryIcon(cat) {
+            switch (cat) {
+                case 'multiplayer': return 'fa-solid fa-crosshairs text-rose-400';
+                case 'casual': return 'fa-solid fa-rocket text-amber-400';
+                case 'board': return 'fa-solid fa-chess-knight text-emerald-400';
+                case 'utility': return 'fa-solid fa-laptop-code text-purple-400';
+                default: return 'fa-solid fa-gamepad text-cyan-400';
+            }
+        }
+
+        function renderCatalog() {
+            const query = catalogSearch.value.trim().toLowerCase();
+            const filtered = otherProjects.filter(item => {
+                const matchesCat = currentCat === 'all' || item.category === currentCat;
+                const matchesQuery = !query || 
+                    item.name.toLowerCase().includes(query) || 
+                    item.desc.toLowerCase().includes(query) || 
+                    item.badge.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            catalogGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                catalogEmpty.classList.remove('hidden');
+                return;
+            }
+            catalogEmpty.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const storeIconsHtml = (item.links || []).map(link => {
+                    const iconStyle = link.store === 'apple'
+                        ? 'bg-sky-500/15 text-sky-300 border-sky-500/40 hover:bg-sky-500/30'
+                        : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30';
+                    return `<a href="${link.url}" target="_blank" rel="noopener noreferrer" title="${link.label}" aria-label="${link.label}" class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs transition-all ${iconStyle}">
+                                <i class="${link.icon}"></i>
+                            </a>`;
+                }).join('');
+
+                const el = document.createElement('div');
+                el.className = 'glass-card rounded-xl p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5';
+                el.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
+                                    <i class="${getCategoryIcon(item.category)} text-sm"></i>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-white leading-snug">${item.name}</h3>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+                            ${item.desc}
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono border ${getBadgeClasses(item.badgeColor)}">
+                            ${item.badge}
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            ${storeIconsHtml}
+                            <span class="text-[11px] font-mono text-slate-500 uppercase">${item.category}</span>
+                        </div>
+                    </div>
+                `;
+                catalogGrid.appendChild(el);
+            });
+        }
+
+        catBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                catBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-emerald-500', 'text-slate-950', 'shadow-md', 'shadow-emerald-500/20');
+                    b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+                });
+                btn.classList.add('active', 'bg-emerald-500', 'text-slate-950', 'shadow-md', 'shadow-emerald-500/20');
+                btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+                currentCat = btn.dataset.cat;
+                renderCatalog();
+            });
+        });
+
+        catalogSearch.addEventListener('input', renderCatalog);
+
+        document.getElementById('reset-catalog-btn').addEventListener('click', () => {
+            catalogSearch.value = '';
+            currentCat = 'all';
+            catBtns.forEach(b => {
+                b.classList.remove('active', 'bg-emerald-500', 'text-slate-950', 'shadow-md', 'shadow-emerald-500/20');
+                b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+            });
+            catBtns[0].classList.add('active', 'bg-emerald-500', 'text-slate-950', 'shadow-md', 'shadow-emerald-500/20');
+            catBtns[0].classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+            renderCatalog();
+        });
+
+        // ==========================================
+        // 7. MOBILE MENU & CLIPBOARD COPY WIDGET
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        document.getElementById('copy-portfolio-btn').addEventListener('click', () => {
+            const summaryText = "Saikat Mandal — Lead & Senior Unity Game Developer (Console Porting: Switch/PS5/Xbox, Mobile, VR Oculus Quest, PC/WebGL). Shipped titles include Lacuna, Pizza Connection 3, Equestriad World Tour, and 35+ games.";
+            const tempInput = document.createElement('textarea');
+            tempInput.value = summaryText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Developer profile summary copied to clipboard!');
+            } catch (err) {
+                showToast('Ready to connect with Saikat Mandal!');
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // ==========================================
+        // 8. INITIALIZE ON LOAD
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+            renderFeaturedProjects('all');
+            renderCatalog();
+        });
+    </script>
+</body>
+</html>
